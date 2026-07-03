@@ -1,0 +1,30 @@
+{
+  "HOME": {
+    "NAV_TITLE": "i18n in Ionic",
+    "BADGE": "Software Development Frameworks",
+    "TITLE": "Multiple language implementation",
+    "DESCRIPTION": "Mobile application developed with Ionic and Angular that allows changing the language in real time using internationalization, JSON files and ngx-translate.",
+    "LANGUAGE": "Language",
+    "BUTTON_PRIMARY": "Start practice",
+    "BUTTON_SECONDARY": "View information",
+    "CURRENT_LANGUAGE": "Current language",
+    "SPANISH": "Spanish",
+    "ENGLISH": "English",
+    "SECTION_BADGE": "Practical project",
+    "SECTION_TITLE": "What does this application demonstrate?",
+    "SECTION_DESCRIPTION": "This project applies modern best practices to separate interface texts, load translation dictionaries and maintain a dynamic user experience.",
+    "FEATURES": {
+      "JSON_TITLE": "JSON dictionaries",
+      "JSON_DESCRIPTION": "Texts are stored in external files by language, avoiding fixed content written directly in the HTML.",
+      "REALTIME_TITLE": "Real-time switching",
+      "REALTIME_DESCRIPTION": "The user can select the language from the interface and the application updates the texts without reloading the page.",
+      "STANDALONE_TITLE": "Angular Standalone",
+      "STANDALONE_DESCRIPTION": "The application uses standalone components and modern Angular syntax with @for and @if."
+    },
+    "STATS": {
+      "LANGUAGES": "Available languages",
+      "DYNAMIC": "Translatable interface",
+      "HARDCODED": "Hardcoded texts"
+    }
+  }
+}

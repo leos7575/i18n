@@ -1,0 +1,110 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'HOME.NAV_TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <section class="hero-section">
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+
+    <div class="language-box">
+      <ion-item lines="none">
+        <ion-label>{{ 'HOME.LANGUAGE' | translate }}</ion-label>
+
+        <ion-select
+          interface="popover"
+          [value]="selectedLanguage"
+          (ionChange)="changeLanguage($event)"
+        >
+          @for (language of languages; track language.code) {
+            <ion-select-option [value]="language.code">
+              {{ language.name | translate }}
+            </ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="hero-content">
+      <ion-chip class="hero-chip">
+        <ion-label>{{ 'HOME.BADGE' | translate }}</ion-label>
+      </ion-chip>
+
+      <h1>{{ 'HOME.TITLE' | translate }}</h1>
+
+      <p class="hero-description">
+        {{ 'HOME.DESCRIPTION' | translate }}
+      </p>
+
+      <div class="hero-actions">
+        <ion-button size="large">
+          {{ 'HOME.BUTTON_PRIMARY' | translate }}
+        </ion-button>
+
+        <ion-button size="large" fill="outline">
+          {{ 'HOME.BUTTON_SECONDARY' | translate }}
+        </ion-button>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-container">
+    <ion-grid>
+      <ion-row>
+        @for (stat of stats; track stat.label) {
+          <ion-col size="12" size-md="4">
+            <div class="stat-card">
+              <h2>{{ stat.value }}</h2>
+              <p>{{ stat.label | translate }}</p>
+            </div>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+
+    <section class="info-section">
+      <div class="section-heading">
+        <ion-badge>{{ 'HOME.SECTION_BADGE' | translate }}</ion-badge>
+        <h2>{{ 'HOME.SECTION_TITLE' | translate }}</h2>
+        <p>{{ 'HOME.SECTION_DESCRIPTION' | translate }}</p>
+      </div>
+
+      <ion-grid>
+        <ion-row>
+          @for (feature of features; track feature.number) {
+            <ion-col size="12" size-md="4">
+              <ion-card class="feature-card">
+                <ion-card-header>
+                  <span class="feature-number">{{ feature.number }}</span>
+                  <ion-card-title>{{ feature.title | translate }}</ion-card-title>
+                </ion-card-header>
+
+                <ion-card-content>
+                  {{ feature.description | translate }}
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          }
+        </ion-row>
+      </ion-grid>
+    </section>
+
+    <section class="current-language-card">
+      <div>
+        <span>{{ 'HOME.CURRENT_LANGUAGE' | translate }}</span>
+
+        @if (selectedLanguage === 'es') {
+          <h3>{{ 'HOME.SPANISH' | translate }}</h3>
+        } @else {
+          <h3>{{ 'HOME.ENGLISH' | translate }}</h3>
+        }
+      </div>
+
+      <ion-badge class="language-badge">
+        {{ selectedLanguage }}
+      </ion-badge>
+    </section>
+  </main>
+</ion-content>
